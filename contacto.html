@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comunícate con TechNova para resolver dudas sobre productos, pedidos y devoluciones.">
+  <title>Contacto | TechNova</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      const tema = localStorage.getItem("technova_tema");
+      if (tema) document.documentElement.dataset.tema = tema;
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a class="marca" href="index.html" aria-label="TechNova, ir al inicio">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span class="marca__texto">Tech<span>Nova</span></span>
+    </a>
+    <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="favoritos.html">Favoritos</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <button class="boton-icono" id="botonTema" type="button" aria-label="Cambiar tema">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a class="boton-icono" href="favoritos.html" aria-label="Ver favoritos">
+        <i class="fa-regular fa-heart"></i>
+        <span class="contador oculto" id="contadorFavoritos">0</span>
+      </a>
+      <a class="boton-icono" href="carrito.html" aria-label="Ver carrito">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="contador oculto" id="contadorCarrito">0</span>
+      </a>
+      <a class="boton-icono" href="cuenta.html" aria-label="Mi cuenta">
+        <i class="fa-regular fa-user"></i>
+      </a>
+      <button class="boton-icono boton-menu" id="botonMenu" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="seccion">
+  <div class="contenedor contacto">
+    <div class="contacto__intro">
+      <span class="producto__categoria">Atención al cliente</span>
+      <h1>Estamos para ayudarte</h1>
+      <p>
+        ¿Tienes dudas sobre un producto, tu pedido o una devolución? Escríbenos y te responderemos
+        lo antes posible. También puedes revisar las preguntas frecuentes.
+      </p>
+
+      <div class="contacto__tarjetas">
+        <article class="contacto__tarjeta">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <h3>Visítanos</h3>
+            <p>Av. Arce #1234,<br>La Paz, Bolivia</p>
+          </div>
+        </article>
+        <article class="contacto__tarjeta">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <h3>Llámanos</h3>
+            <p><a href="tel:+59121234567">+591 2 123 4567</a></p>
+          </div>
+        </article>
+        <article class="contacto__tarjeta">
+          <i class="fa-brands fa-whatsapp"></i>
+          <div>
+            <h3>WhatsApp</h3>
+            <p><a href="https://wa.me/59171234567" target="_blank" rel="noopener">+591 712 34567</a></p>
+          </div>
+        </article>
+        <article class="contacto__tarjeta">
+          <i class="fa-regular fa-envelope"></i>
+          <div>
+            <h3>Correo</h3>
+            <p><a href="mailto:hola@technova.bo">hola@technova.bo</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="faq" id="faq">
+        <h2>Preguntas frecuentes</h2>
+        <details class="acordeon">
+          <summary>¿Cuánto tarda el envío?</summary>
+          <p>En la ciudad de La Paz entregamos en 24 a 48 horas. Al resto del país el envío tarda entre 3 y 5 días hábiles.</p>
+        </details>
+        <details class="acordeon">
+          <summary>¿Los pagos son reales?</summary>
+          <p>No. TechNova es un proyecto académico de la materia INF-122. Toda la compra es una simulación y no se realiza ningún cobro.</p>
+        </details>
+        <details class="acordeon">
+          <summary>¿Puedo devolver un producto?</summary>
+          <p>Sí. Si el producto presenta un problema, puedes solicitar el cambio dentro de los primeros 7 días posteriores a la entrega.</p>
+        </details>
+        <details class="acordeon">
+          <summary>¿Cómo guardo mis productos favoritos?</summary>
+          <p>Haz clic en el corazón de cualquier producto. Tus favoritos se guardan en el navegador y puedes verlos en la sección Favoritos.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="contacto__form">
+      <h2>Envíanos un mensaje</h2>
+      <form class="formulario" id="formContacto" novalidate>
+        <div class="formulario__grilla">
+          <div class="campo">
+            <label for="contactoNombre">Nombre completo</label>
+            <input type="text" id="contactoNombre" placeholder="Ej. Ana Pérez" autocomplete="name">
+            <span class="error"></span>
+          </div>
+          <div class="campo">
+            <label for="contactoEmail">Correo electrónico</label>
+            <input type="email" id="contactoEmail" placeholder="ana@correo.com" autocomplete="email">
+            <span class="error"></span>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="contactoAsunto">Asunto</label>
+          <select id="contactoAsunto">
+            <option value="">Selecciona un asunto</option>
+            <option value="producto">Consulta sobre un producto</option>
+            <option value="pedido">Estado de mi pedido</option>
+            <option value="devolucion">Devolución o cambio</option>
+            <option value="sugerencia">Sugerencia</option>
+            <option value="otro">Otro</option>
+          </select>
+          <span class="error"></span>
+        </div>
+        <div class="campo">
+          <label for="contactoMensaje">Mensaje</label>
+          <textarea id="contactoMensaje" maxlength="500" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+          <span class="campo__contador" id="contadorMensaje">0/500</span>
+          <span class="error"></span>
+        </div>
+        <button class="boton boton--primario boton--bloque" type="submit">
+          <i class="fa-solid fa-paper-plane"></i> Enviar mensaje
+        </button>
+        <p class="campo__ayuda">Respondemos en un plazo de 24 a 48 horas hábiles.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__grilla">
+    <div>
+      <a class="pie__marca" href="index.html">
+        <img src="img/logo.svg" alt="" width="34" height="34">
+        <span>TechNova</span>
+      </a>
+      <p>Accesorios tecnológicos para acompañar tus clases, tu trabajo y tu tiempo libre. Compra de forma simple y segura.</p>
+      <div class="pie__redes">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div>
+      <h3>Tienda</h3>
+      <div class="pie__enlaces">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="carrito.html">Mi carrito</a>
+        <a href="cuenta.html">Mi cuenta</a>
+      </div>
+    </div>
+    <div>
+      <h3>Ayuda</h3>
+      <div class="pie__enlaces">
+        <a href="contacto.html">Contacto</a>
+        <a href="contacto.html#faq">Preguntas frecuentes</a>
+        <a href="contacto.html#faq">Envíos y devoluciones</a>
+        <a href="contacto.html">Términos y condiciones</a>
+      </div>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul class="pie__contacto">
+        <li><i class="fa-solid fa-location-dot"></i> Av. Arce #1234, La Paz, Bolivia</li>
+        <li><i class="fa-solid fa-phone"></i> +591 2 123 4567</li>
+        <li><i class="fa-brands fa-whatsapp"></i> +591 712 34567</li>
+        <li><i class="fa-regular fa-envelope"></i> hola@technova.bo</li>
+        <li><i class="fa-regular fa-clock"></i> Lun a Vie 09:00 - 19:00</li>
+      </ul>
+      <div class="pie__pagos" aria-label="Métodos de pago aceptados">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor pie__base">
+    <p>© 2026 TechNova. Todos los derechos reservados.</p>
+    <p>Proyecto académico INF-122 · Imágenes: Wikimedia Commons</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/datos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/contacto.js"></script>
+</body>
+</html>

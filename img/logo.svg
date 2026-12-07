@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="TechNova">
+  <rect width="48" height="48" rx="12" fill="#2563EB"/>
+  <path d="M24 8l3.8 9.2L38 24l-10.2 3.8L24 40l-3.8-10.2L8 24l10.2-3.8z" fill="#ffffff"/>
+  <circle cx="24" cy="24" r="3.4" fill="#F59E0B"/>
+</svg>

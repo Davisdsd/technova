@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Completa los datos de envío y confirma tu pedido simulado en TechNova.">
+  <title>Finalizar compra | TechNova</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      const tema = localStorage.getItem("technova_tema");
+      if (tema) document.documentElement.dataset.tema = tema;
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a class="marca" href="index.html" aria-label="TechNova, ir al inicio">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span class="marca__texto">Tech<span>Nova</span></span>
+    </a>
+    <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="favoritos.html">Favoritos</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <button class="boton-icono" id="botonTema" type="button" aria-label="Cambiar tema">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a class="boton-icono" href="favoritos.html" aria-label="Ver favoritos">
+        <i class="fa-regular fa-heart"></i>
+        <span class="contador oculto" id="contadorFavoritos">0</span>
+      </a>
+      <a class="boton-icono" href="carrito.html" aria-label="Ver carrito">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="contador oculto" id="contadorCarrito">0</span>
+      </a>
+      <a class="boton-icono" href="cuenta.html" aria-label="Mi cuenta">
+        <i class="fa-regular fa-user"></i>
+      </a>
+      <button class="boton-icono boton-menu" id="botonMenu" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="pagina-cabecera">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="index.html">Inicio</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="carrito.html">Carrito</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span>Finalizar compra</span>
+    </nav>
+    <h1>Finalizar compra</h1>
+    <p>Completa tus datos para simular el pedido. No se realiza ningún cobro real.</p>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="vacio oculto" id="checkoutVacio">
+      <span class="vacio__icono"><i class="fa-solid fa-cart-shopping"></i></span>
+      <h2>No hay productos para comprar</h2>
+      <p>Agrega al menos un producto al carrito antes de finalizar la compra.</p>
+      <a class="boton boton--primario" href="catalogo.html"><i class="fa-solid fa-bag-shopping"></i> Ir al catálogo</a>
+    </div>
+
+    <div class="checkout" id="checkoutContenido">
+      <form class="checkout__form" id="formCheckout" novalidate>
+        <section class="bloque">
+          <h2><i class="fa-solid fa-location-dot"></i> Datos de envío</h2>
+          <div class="formulario__grilla">
+            <div class="campo">
+              <label for="checkoutNombre">Nombre completo</label>
+              <input type="text" id="checkoutNombre" placeholder="Ej. Ana Pérez" autocomplete="name">
+              <span class="error"></span>
+            </div>
+            <div class="campo">
+              <label for="checkoutEmail">Correo electrónico</label>
+              <input type="email" id="checkoutEmail" placeholder="ana@correo.com" autocomplete="email">
+              <span class="error"></span>
+            </div>
+            <div class="campo">
+              <label for="checkoutTelefono">Teléfono</label>
+              <input type="tel" id="checkoutTelefono" placeholder="712 34567" autocomplete="tel">
+              <span class="error"></span>
+            </div>
+            <div class="campo">
+              <label for="checkoutCiudad">Ciudad</label>
+              <input type="text" id="checkoutCiudad" placeholder="La Paz" autocomplete="address-level2">
+              <span class="error"></span>
+            </div>
+            <div class="campo">
+              <label for="checkoutDireccion">Dirección</label>
+              <input type="text" id="checkoutDireccion" placeholder="Calle, número y zona" autocomplete="street-address">
+              <span class="error"></span>
+            </div>
+            <div class="campo">
+              <label for="checkoutDepartamento">Departamento</label>
+              <select id="checkoutDepartamento">
+                <option value="">Selecciona un departamento</option>
+                <option value="La Paz">La Paz</option>
+                <option value="Santa Cruz">Santa Cruz</option>
+                <option value="Cochabamba">Cochabamba</option>
+                <option value="Oruro">Oruro</option>
+                <option value="Potosí">Potosí</option>
+                <option value="Chuquisaca">Chuquisaca</option>
+                <option value="Tarija">Tarija</option>
+                <option value="Beni">Beni</option>
+                <option value="Pando">Pando</option>
+              </select>
+              <span class="error"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque">
+          <h2><i class="fa-solid fa-credit-card"></i> Método de pago</h2>
+          <div class="pagos">
+            <label class="pago">
+              <input type="radio" name="pago" value="tarjeta" checked>
+              <i class="fa-solid fa-credit-card"></i>
+              <span>Tarjeta de crédito o débito (simulada)</span>
+            </label>
+            <label class="pago">
+              <input type="radio" name="pago" value="qr">
+              <i class="fa-solid fa-qrcode"></i>
+              <span>Pago con QR (simulado)</span>
+            </label>
+            <label class="pago">
+              <input type="radio" name="pago" value="contraentrega">
+              <i class="fa-solid fa-hand-holding-dollar"></i>
+              <span>Pago contra entrega</span>
+            </label>
+          </div>
+          <p class="nota">
+            <i class="fa-solid fa-circle-info"></i>
+            Esta es una simulación académica: no se solicitan datos bancarios ni se realiza un cobro real.
+          </p>
+        </section>
+
+        <button class="boton boton--primario boton--bloque boton--grande" type="submit">
+          <i class="fa-solid fa-lock"></i> Confirmar pedido
+        </button>
+      </form>
+
+      <aside class="resumen checkout__resumen" aria-label="Resumen del pedido">
+        <h2>Tu pedido</h2>
+        <div id="itemsCheckout"></div>
+        <div class="resumen__fila">
+          <span>Subtotal</span>
+          <span id="checkoutSubtotal">Bs 0</span>
+        </div>
+        <div class="resumen__fila resumen__fila--verde" id="checkoutFilaDescuento">
+          <span>Descuento (10%)</span>
+          <span id="checkoutDescuento">-Bs 0</span>
+        </div>
+        <div class="resumen__fila">
+          <span>Envío</span>
+          <span id="checkoutEnvio">Gratis</span>
+        </div>
+        <div class="resumen__total">
+          <span>Total</span>
+          <span id="checkoutTotal">Bs 0</span>
+        </div>
+        <p class="resumen__nota">
+          <i class="fa-solid fa-shield-halved"></i>
+          Al confirmar aceptas nuestra política de compra demostrativa.
+        </p>
+      </aside>
+    </div>
+
+    <div class="confirmacion oculto" id="pedidoConfirmado">
+      <span class="confirmacion__icono"><i class="fa-solid fa-check"></i></span>
+      <h1>¡Gracias por tu compra!</h1>
+      <p>Tu pedido fue registrado correctamente.</p>
+      <span class="confirmacion__codigo" id="codigoPedido">TN-000000</span>
+      <p>Total: <strong id="totalPedido">Bs 0</strong></p>
+      <p>Enviaremos la confirmación a <strong id="correoPedido"></strong>.</p>
+      <a class="boton boton--primario" href="index.html"><i class="fa-solid fa-house"></i> Volver al inicio</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__grilla">
+    <div>
+      <a class="pie__marca" href="index.html">
+        <img src="img/logo.svg" alt="" width="34" height="34">
+        <span>TechNova</span>
+      </a>
+      <p>Accesorios tecnológicos para acompañar tus clases, tu trabajo y tu tiempo libre. Compra de forma simple y segura.</p>
+      <div class="pie__redes">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div>
+      <h3>Tienda</h3>
+      <div class="pie__enlaces">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="carrito.html">Mi carrito</a>
+        <a href="cuenta.html">Mi cuenta</a>
+      </div>
+    </div>
+    <div>
+      <h3>Ayuda</h3>
+      <div class="pie__enlaces">
+        <a href="contacto.html">Contacto</a>
+        <a href="contacto.html#faq">Preguntas frecuentes</a>
+        <a href="contacto.html#faq">Envíos y devoluciones</a>
+        <a href="contacto.html">Términos y condiciones</a>
+      </div>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul class="pie__contacto">
+        <li><i class="fa-solid fa-location-dot"></i> Av. Arce #1234, La Paz, Bolivia</li>
+        <li><i class="fa-solid fa-phone"></i> +591 2 123 4567</li>
+        <li><i class="fa-brands fa-whatsapp"></i> +591 712 34567</li>
+        <li><i class="fa-regular fa-envelope"></i> hola@technova.bo</li>
+        <li><i class="fa-regular fa-clock"></i> Lun a Vie 09:00 - 19:00</li>
+      </ul>
+      <div class="pie__pagos" aria-label="Métodos de pago aceptados">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor pie__base">
+    <p>© 2026 TechNova. Todos los derechos reservados.</p>
+    <p>Proyecto académico INF-122 · Imágenes: Wikimedia Commons</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/datos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

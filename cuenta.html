@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inicia sesión o crea tu cuenta simulada para guardar tus preferencias en TechNova.">
+  <title>Mi cuenta | TechNova</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      const tema = localStorage.getItem("technova_tema");
+      if (tema) document.documentElement.dataset.tema = tema;
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a class="marca" href="index.html" aria-label="TechNova, ir al inicio">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span class="marca__texto">Tech<span>Nova</span></span>
+    </a>
+    <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="favoritos.html">Favoritos</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <button class="boton-icono" id="botonTema" type="button" aria-label="Cambiar tema">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a class="boton-icono" href="favoritos.html" aria-label="Ver favoritos">
+        <i class="fa-regular fa-heart"></i>
+        <span class="contador oculto" id="contadorFavoritos">0</span>
+      </a>
+      <a class="boton-icono" href="carrito.html" aria-label="Ver carrito">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="contador oculto" id="contadorCarrito">0</span>
+      </a>
+      <a class="boton-icono" href="cuenta.html" aria-label="Mi cuenta">
+        <i class="fa-regular fa-user"></i>
+      </a>
+      <button class="boton-icono boton-menu" id="botonMenu" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="seccion">
+  <div class="contenedor cuenta">
+    <div class="cuenta__intro">
+      <span class="producto__categoria">Tu cuenta TechNova</span>
+      <h1>Compra más rápido y guarda lo que te gusta</h1>
+      <p>
+        Crea una cuenta simulada para mantener tu sesión en este navegador. Así podrás volver
+        a revisar tus favoritos y continuar tus compras con mayor comodidad.
+      </p>
+      <ul class="cuenta__lista">
+        <li><i class="fa-solid fa-circle-check"></i> Guarda tus productos favoritos en el navegador.</li>
+        <li><i class="fa-solid fa-circle-check"></i> Mantén tu carrito disponible entre visitas.</li>
+        <li><i class="fa-solid fa-circle-check"></i> Simula tus pedidos sin compartir datos bancarios.</li>
+        <li><i class="fa-solid fa-circle-check"></i> Proyecto académico: no se envían correos reales.</li>
+      </ul>
+    </div>
+
+    <div class="cuenta__caja">
+      <div class="pestanas" id="pestanasCuenta" role="tablist" aria-label="Acceso a la cuenta">
+        <button class="activa" type="button" data-pestana="login">Iniciar sesión</button>
+        <button type="button" data-pestana="registro">Crear cuenta</button>
+      </div>
+
+      <div class="perfil oculto" id="panelPerfil">
+        <div class="perfil__avatar" id="perfilInicial">T</div>
+        <h2 id="perfilNombre"></h2>
+        <p id="perfilEmail"></p>
+        <div class="perfil__acciones">
+          <a class="boton boton--primario boton--bloque" href="favoritos.html">
+            <i class="fa-regular fa-heart"></i> Ver mis favoritos
+          </a>
+          <a class="boton boton--fantasma boton--bloque" href="catalogo.html">
+            <i class="fa-solid fa-bag-shopping"></i> Ir al catálogo
+          </a>
+          <button class="boton-texto boton-texto--rojo" id="botonSalir" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión
+          </button>
+        </div>
+      </div>
+
+      <form class="formulario" id="formLogin" novalidate>
+        <div class="campo">
+          <label for="loginEmail">Correo electrónico</label>
+          <input type="email" id="loginEmail" placeholder="tu@correo.com" autocomplete="email">
+          <span class="error"></span>
+        </div>
+        <div class="campo">
+          <label for="loginPassword">Contraseña</label>
+          <div class="campo__control">
+            <input type="password" id="loginPassword" placeholder="Mínimo 6 caracteres" autocomplete="current-password">
+            <button type="button" data-ver="loginPassword" aria-label="Mostrar contraseña">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <span class="error"></span>
+        </div>
+        <button class="boton boton--primario boton--bloque" type="submit">
+          Ingresar <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </button>
+        <p class="campo__ayuda">
+          Demostración: puedes ingresar con cualquier correo válido y una contraseña de 6 o más caracteres.
+        </p>
+      </form>
+
+      <form class="formulario oculto" id="formRegistro" novalidate>
+        <div class="campo">
+          <label for="registroNombre">Nombre completo</label>
+          <input type="text" id="registroNombre" placeholder="Ej. Ana Pérez" autocomplete="name">
+          <span class="error"></span>
+        </div>
+        <div class="campo">
+          <label for="registroEmail">Correo electrónico</label>
+          <input type="email" id="registroEmail" placeholder="ana@correo.com" autocomplete="email">
+          <span class="error"></span>
+        </div>
+        <div class="campo">
+          <label for="registroPassword">Contraseña</label>
+          <div class="campo__control">
+            <input type="password" id="registroPassword" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+            <button type="button" data-ver="registroPassword" aria-label="Mostrar contraseña">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <span class="error"></span>
+        </div>
+        <div class="campo">
+          <label for="registroConfirmar">Confirmar contraseña</label>
+          <div class="campo__control">
+            <input type="password" id="registroConfirmar" placeholder="Repite tu contraseña" autocomplete="new-password">
+            <button type="button" data-ver="registroConfirmar" aria-label="Mostrar contraseña">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <span class="error"></span>
+        </div>
+        <div class="campo campo--check">
+          <input type="checkbox" id="registroTerminos">
+          <label for="registroTerminos">Acepto los términos y condiciones de esta tienda demostrativa.</label>
+          <span class="error"></span>
+        </div>
+        <button class="boton boton--primario boton--bloque" type="submit">
+          Crear mi cuenta <i class="fa-solid fa-user-plus"></i>
+        </button>
+        <p class="campo__ayuda">
+          Por seguridad no guardamos contraseñas: solo el nombre y el correo quedan en este navegador.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__grilla">
+    <div>
+      <a class="pie__marca" href="index.html">
+        <img src="img/logo.svg" alt="" width="34" height="34">
+        <span>TechNova</span>
+      </a>
+      <p>Accesorios tecnológicos para acompañar tus clases, tu trabajo y tu tiempo libre. Compra de forma simple y segura.</p>
+      <div class="pie__redes">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div>
+      <h3>Tienda</h3>
+      <div class="pie__enlaces">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="carrito.html">Mi carrito</a>
+        <a href="cuenta.html">Mi cuenta</a>
+      </div>
+    </div>
+    <div>
+      <h3>Ayuda</h3>
+      <div class="pie__enlaces">
+        <a href="contacto.html">Contacto</a>
+        <a href="contacto.html#faq">Preguntas frecuentes</a>
+        <a href="contacto.html#faq">Envíos y devoluciones</a>
+        <a href="contacto.html">Términos y condiciones</a>
+      </div>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul class="pie__contacto">
+        <li><i class="fa-solid fa-location-dot"></i> Av. Arce #1234, La Paz, Bolivia</li>
+        <li><i class="fa-solid fa-phone"></i> +591 2 123 4567</li>
+        <li><i class="fa-brands fa-whatsapp"></i> +591 712 34567</li>
+        <li><i class="fa-regular fa-envelope"></i> hola@technova.bo</li>
+        <li><i class="fa-regular fa-clock"></i> Lun a Vie 09:00 - 19:00</li>
+      </ul>
+      <div class="pie__pagos" aria-label="Métodos de pago aceptados">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor pie__base">
+    <p>© 2026 TechNova. Todos los derechos reservados.</p>
+    <p>Proyecto académico INF-122 · Imágenes: Wikimedia Commons</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/datos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/cuenta.js"></script>
+</body>
+</html>

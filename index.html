@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechNova es tu tienda online de accesorios tecnológicos: audífonos, cargadores, teclados, mouse y más.">
+  <title>TechNova | Accesorios tecnológicos</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      const tema = localStorage.getItem("technova_tema");
+      if (tema) document.documentElement.dataset.tema = tema;
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a class="marca" href="index.html" aria-label="TechNova, ir al inicio">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span class="marca__texto">Tech<span>Nova</span></span>
+    </a>
+    <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="favoritos.html">Favoritos</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <button class="boton-icono" id="botonTema" type="button" aria-label="Cambiar tema">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a class="boton-icono" href="favoritos.html" aria-label="Ver favoritos">
+        <i class="fa-regular fa-heart"></i>
+        <span class="contador oculto" id="contadorFavoritos">0</span>
+      </a>
+      <a class="boton-icono" href="carrito.html" aria-label="Ver carrito">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="contador oculto" id="contadorCarrito">0</span>
+      </a>
+      <a class="boton-icono" href="cuenta.html" aria-label="Mi cuenta">
+        <i class="fa-regular fa-user"></i>
+      </a>
+      <button class="boton-icono boton-menu" id="botonMenu" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="contenedor hero__grilla">
+    <div class="hero__contenido">
+      <span class="hero__etiqueta"><i class="fa-solid fa-bolt"></i> Nueva colección 2026</span>
+      <h1>Tecnología que <span>acompaña</span> tu día</h1>
+      <p class="hero__texto">
+        Descubre audífonos, cargadores, teclados y accesorios seleccionados para tus clases,
+        tu trabajo y tus momentos de descanso. Calidad, buen diseño y precios pensados para estudiantes.
+      </p>
+      <div class="hero__acciones">
+        <a class="boton boton--primario boton--grande" href="catalogo.html">
+          <i class="fa-solid fa-bag-shopping"></i> Ver catálogo
+        </a>
+        <a class="boton boton--fantasma boton--grande" href="catalogo.html?categoria=audio">
+          <i class="fa-solid fa-headphones"></i> Explorar audio
+        </a>
+      </div>
+      <div class="hero__datos">
+        <div class="hero__dato"><strong>+13</strong><span>productos disponibles</span></div>
+        <div class="hero__dato"><strong>24 h</strong><span>envío en La Paz</span></div>
+        <div class="hero__dato"><strong>1 año</strong><span>de garantía</span></div>
+      </div>
+    </div>
+    <div class="hero__media">
+      <div class="hero__imagen">
+        <img src="img/hero-audifonos.webp" alt="Audífonos inalámbricos sobre un escritorio de madera" width="900" height="700">
+      </div>
+      <div class="hero__flotante hero__flotante--1">
+        <i class="fa-solid fa-truck-fast"></i>
+        <div>Envío gratis<span>En compras desde Bs 300</span></div>
+      </div>
+      <div class="hero__flotante hero__flotante--2">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>Compra segura<span>Garantía de 1 año</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <div>
+        <h2>Compra por categoría</h2>
+        <p>Encuentra rápidamente lo que necesitas según tu equipo y tus gustos.</p>
+      </div>
+      <a class="enlace-ver-todo" href="catalogo.html">Ver todo <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="grilla-categorias" id="grillaCategorias"></div>
+  </div>
+</section>
+
+<section class="seccion seccion--alterna">
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <div>
+        <h2>Ofertas de la semana</h2>
+        <p>Precios especiales por tiempo limitado. Aprovecha antes de que se agoten.</p>
+      </div>
+      <a class="enlace-ver-todo" href="catalogo.html">Ver catálogo <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="grilla-productos" id="grillaOfertas"></div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <div>
+        <h2>Los más vendidos</h2>
+        <p>Los favoritos de nuestros clientes, probados en el día a día.</p>
+      </div>
+      <a class="enlace-ver-todo" href="catalogo.html">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="grilla-productos" id="grillaDestacados"></div>
+  </div>
+</section>
+
+<section class="seccion seccion--compacta">
+  <div class="contenedor">
+    <div class="beneficios">
+      <article class="beneficio">
+        <span class="beneficio__icono"><i class="fa-solid fa-truck-fast"></i></span>
+        <div><h3>Envío rápido</h3><p>Entregas en 24 a 48 horas en la ciudad de La Paz.</p></div>
+      </article>
+      <article class="beneficio">
+        <span class="beneficio__icono"><i class="fa-solid fa-lock"></i></span>
+        <div><h3>Compra segura</h3><p>Proceso de compra simulado, sin cobros ni datos bancarios.</p></div>
+      </article>
+      <article class="beneficio">
+        <span class="beneficio__icono"><i class="fa-solid fa-shield-halved"></i></span>
+        <div><h3>Garantía real</h3><p>Todos los productos cuentan con un año de garantía.</p></div>
+      </article>
+      <article class="beneficio">
+        <span class="beneficio__icono"><i class="fa-solid fa-headset"></i></span>
+        <div><h3>Atención cercana</h3><p>Resolvemos tus dudas por WhatsApp y correo electrónico.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="cta-final">
+      <h2>¿Listo para renovar tus accesorios?</h2>
+      <p>Arma tu carrito, elige tus favoritos y simula tu pedido en pocos pasos. Sin registros complicados y con envío gratis desde Bs 300.</p>
+      <a class="boton boton--secundario boton--grande" href="catalogo.html">
+        Comenzar a comprar <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__grilla">
+    <div>
+      <a class="pie__marca" href="index.html">
+        <img src="img/logo.svg" alt="" width="34" height="34">
+        <span>TechNova</span>
+      </a>
+      <p>Accesorios tecnológicos para acompañar tus clases, tu trabajo y tu tiempo libre. Compra de forma simple y segura.</p>
+      <div class="pie__redes">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div>
+      <h3>Tienda</h3>
+      <div class="pie__enlaces">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="carrito.html">Mi carrito</a>
+        <a href="cuenta.html">Mi cuenta</a>
+      </div>
+    </div>
+    <div>
+      <h3>Ayuda</h3>
+      <div class="pie__enlaces">
+        <a href="contacto.html">Contacto</a>
+        <a href="contacto.html#faq">Preguntas frecuentes</a>
+        <a href="contacto.html#faq">Envíos y devoluciones</a>
+        <a href="contacto.html">Términos y condiciones</a>
+      </div>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul class="pie__contacto">
+        <li><i class="fa-solid fa-location-dot"></i> Av. Arce #1234, La Paz, Bolivia</li>
+        <li><i class="fa-solid fa-phone"></i> +591 2 123 4567</li>
+        <li><i class="fa-brands fa-whatsapp"></i> +591 712 34567</li>
+        <li><i class="fa-regular fa-envelope"></i> hola@technova.bo</li>
+        <li><i class="fa-regular fa-clock"></i> Lun a Vie 09:00 - 19:00</li>
+      </ul>
+      <div class="pie__pagos" aria-label="Métodos de pago aceptados">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor pie__base">
+    <p>© 2026 TechNova. Todos los derechos reservados.</p>
+    <p>Proyecto académico INF-122 · Imágenes: Wikimedia Commons</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/datos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce las características, el precio y la disponibilidad de los productos de TechNova.">
+  <title>Detalle del producto | TechNova</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      const tema = localStorage.getItem("technova_tema");
+      if (tema) document.documentElement.dataset.tema = tema;
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a class="marca" href="index.html" aria-label="TechNova, ir al inicio">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span class="marca__texto">Tech<span>Nova</span></span>
+    </a>
+    <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="favoritos.html">Favoritos</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <button class="boton-icono" id="botonTema" type="button" aria-label="Cambiar tema">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a class="boton-icono" href="favoritos.html" aria-label="Ver favoritos">
+        <i class="fa-regular fa-heart"></i>
+        <span class="contador oculto" id="contadorFavoritos">0</span>
+      </a>
+      <a class="boton-icono" href="carrito.html" aria-label="Ver carrito">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="contador oculto" id="contadorCarrito">0</span>
+      </a>
+      <a class="boton-icono" href="cuenta.html" aria-label="Mi cuenta">
+        <i class="fa-regular fa-user"></i>
+      </a>
+      <button class="boton-icono boton-menu" id="botonMenu" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="seccion">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="index.html">Inicio</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="catalogo.html">Catálogo</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a id="migaCategoria" href="catalogo.html"></a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span id="migaNombre"></span>
+    </nav>
+
+    <div class="detalle" id="detalleProducto">
+      <div class="detalle__galeria">
+        <div class="detalle__principal">
+          <img id="imagenPrincipal" src="" alt="" width="800" height="800">
+        </div>
+        <div class="miniaturas" id="miniaturas" aria-label="Galería del producto"></div>
+      </div>
+
+      <div class="detalle__info">
+        <span class="producto__categoria" id="categoriaProducto"></span>
+        <h1 id="nombreProducto"></h1>
+        <div class="valoracion" id="valoracionProducto"></div>
+
+        <div class="detalle__precios">
+          <span class="precio" id="precioProducto"></span>
+          <span class="precio--antes" id="precioAnteriorProducto"></span>
+          <span class="descuento" id="descuentoProducto"></span>
+        </div>
+
+        <p id="descripcionProducto"></p>
+        <p class="detalle__stock" id="stockProducto"></p>
+
+        <div class="detalle__acciones">
+          <div class="cantidad">
+            <button type="button" id="disminuirCantidad" aria-label="Disminuir cantidad"><i class="fa-solid fa-minus"></i></button>
+            <input type="number" id="cantidad" value="1" min="1" aria-label="Cantidad">
+            <button type="button" id="aumentarCantidad" aria-label="Aumentar cantidad"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <button class="boton boton--primario" type="button" id="agregarDetalle">
+            <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+          </button>
+          <button class="boton boton--icono" type="button" id="favoritoDetalle" aria-label="Guardar en favoritos">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+
+        <button class="boton boton--secundario boton--bloque" type="button" id="comprarAhora">
+          <i class="fa-solid fa-bolt"></i> Comprar ahora
+        </button>
+
+        <ul class="beneficios-mini">
+          <li><i class="fa-solid fa-truck-fast"></i> Envío gratis desde Bs 300</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Garantía de 1 año</li>
+          <li><i class="fa-solid fa-rotate-left"></i> Devolución en 7 días</li>
+          <li><i class="fa-solid fa-lock"></i> Compra simulada y segura</li>
+        </ul>
+
+        <div class="detalle__bloque">
+          <h2><i class="fa-solid fa-list-check"></i> Especificaciones</h2>
+          <table class="detalle__tabla">
+            <tbody id="tablaEspecificaciones"></tbody>
+          </table>
+        </div>
+
+        <div class="detalle__bloque">
+          <h2><i class="fa-solid fa-truck"></i> Envío y devoluciones</h2>
+          <p class="texto-suave">
+            Enviamos a todo el país. En La Paz las entregas se realizan en 24 a 48 horas.
+            Si el producto presenta un problema, puedes solicitar el cambio dentro de los primeros 7 días.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="vacio oculto" id="productoNoEncontrado">
+      <span class="vacio__icono"><i class="fa-solid fa-circle-exclamation"></i></span>
+      <h2>Producto no encontrado</h2>
+      <p>El producto que buscas no existe o ya no está disponible. Revisa el catálogo completo.</p>
+      <a class="boton boton--primario" href="catalogo.html"><i class="fa-solid fa-bag-shopping"></i> Ir al catálogo</a>
+    </div>
+
+    <section class="relacionados">
+      <h2>Productos relacionados</h2>
+      <div class="grilla-productos" id="productosRelacionados"></div>
+    </section>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__grilla">
+    <div>
+      <a class="pie__marca" href="index.html">
+        <img src="img/logo.svg" alt="" width="34" height="34">
+        <span>TechNova</span>
+      </a>
+      <p>Accesorios tecnológicos para acompañar tus clases, tu trabajo y tu tiempo libre. Compra de forma simple y segura.</p>
+      <div class="pie__redes">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div>
+      <h3>Tienda</h3>
+      <div class="pie__enlaces">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="carrito.html">Mi carrito</a>
+        <a href="cuenta.html">Mi cuenta</a>
+      </div>
+    </div>
+    <div>
+      <h3>Ayuda</h3>
+      <div class="pie__enlaces">
+        <a href="contacto.html">Contacto</a>
+        <a href="contacto.html#faq">Preguntas frecuentes</a>
+        <a href="contacto.html#faq">Envíos y devoluciones</a>
+        <a href="contacto.html">Términos y condiciones</a>
+      </div>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul class="pie__contacto">
+        <li><i class="fa-solid fa-location-dot"></i> Av. Arce #1234, La Paz, Bolivia</li>
+        <li><i class="fa-solid fa-phone"></i> +591 2 123 4567</li>
+        <li><i class="fa-brands fa-whatsapp"></i> +591 712 34567</li>
+        <li><i class="fa-regular fa-envelope"></i> hola@technova.bo</li>
+        <li><i class="fa-regular fa-clock"></i> Lun a Vie 09:00 - 19:00</li>
+      </ul>
+      <div class="pie__pagos" aria-label="Métodos de pago aceptados">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor pie__base">
+    <p>© 2026 TechNova. Todos los derechos reservados.</p>
+    <p>Proyecto académico INF-122 · Imágenes: Wikimedia Commons</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/datos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/producto.js"></script>
+</body>
+</html>
